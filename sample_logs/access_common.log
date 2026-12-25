@@ -1,1 +1,4 @@
-
+<34>Oct 11 22:14:15 mymachine su: 'su root' failed for lonvick on /dev/pts/8
+<11>Oct 11 22:14:16 mymachine app: Database connection failed
+<11>Oct 11 22:14:17 mymachine app: Database connection failed
+<10>Oct 11 22:14:18 mymachine app: System going down
