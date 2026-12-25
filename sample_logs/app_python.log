@@ -1,1 +1,10 @@
-
+2024-01-15 14:23:01 INFO Application starting up
+2024-01-15 14:23:02 INFO Connected to database at 10.0.0.5
+2024-01-15 14:23:05 WARNING Cache hit rate low: 12%
+2024-01-15 14:23:10 ERROR Database connection failed to 10.0.0.5
+2024-01-15 14:23:11 ERROR Retrying connection (attempt 1 of 3)
+2024-01-15 14:23:13 ERROR Database connection failed to 10.0.0.5
+2024-01-15 14:23:14 ERROR Retrying connection (attempt 2 of 3)
+2024-01-15 14:23:16 ERROR Database connection failed to 10.0.0.5
+2024-01-15 14:23:17 CRITICAL Service unavailable, shutting down
+2024-01-15 14:23:20 INFO Shutdown complete
