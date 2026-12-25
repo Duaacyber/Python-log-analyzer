@@ -1,0 +1,2 @@
+# No external runtime dependencies — the core uses only the Python stdlib.
+# Requires Python 3.10+.
