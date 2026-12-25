@@ -1,7 +1,11 @@
+"""Data models used across the analyzer."""
+
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Any
+
 
 class LogLevel(Enum):
     DEBUG = "DEBUG"
@@ -12,14 +16,15 @@ class LogLevel(Enum):
 
     @classmethod
     def from_string(cls, value: str) -> "LogLevel":
-        value = value.strip().upper()
-        # aliases
+        """Map a raw level string to a LogLevel, tolerating aliases."""
+        value = (value or "").strip().upper()
         aliases = {"WARN": "WARNING", "ERR": "ERROR", "CRIT": "CRITICAL"}
         value = aliases.get(value, value)
         try:
             return cls(value)
         except ValueError:
             return cls.INFO
+
 
 @dataclass
 class LogEntry:
@@ -29,12 +34,10 @@ class LogEntry:
     raw_line: str = ""
     source: str = ""
 
+
 @dataclass
 class AnalysisResult:
     total: int = 0
     by_level: dict[str, int] = field(default_factory=dict)
     top_patterns: list[tuple[str, int]] = field(default_factory=list)
-    parsed_errors: int = 0
-    unparsed_lines: int = 0
     source: str = ""
-    # maybe time buckets
