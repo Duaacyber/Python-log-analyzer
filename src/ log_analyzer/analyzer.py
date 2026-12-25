@@ -12,6 +12,20 @@ def normalize_message(message: str) -> str:
     return msg
 
 class Analyzer:
-    def __init__(self, entries: Iterable[LogEntry]):
-        self.entries = list(entries)  # or iterate multiple times
-    ...
+    def __init__(self, entries: Iterable[LogEntry], source: str = ""):
+        self.result = self._analyze(entries, source)
+    
+    def _analyze(self, entries, source):
+        result = AnalysisResult(source=source)
+        level_counts = Counter()
+        pattern_counts = Counter()
+        total = 0
+        for entry in entries:
+            total += 1
+            level_counts[entry.level.value] += 1
+            if entry.level in (LogLevel.ERROR, LogLevel.CRITICAL):
+                pattern_counts[normalize_message(entry.message)] += 1
+        result.total = total
+        result.by_level = dict(level_counts)
+        result.top_patterns = pattern_counts.most_common(10)
+        return result
